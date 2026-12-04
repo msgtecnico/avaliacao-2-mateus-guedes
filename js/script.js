@@ -21,8 +21,17 @@ function alterarModo(modo) {
   mensagem.textContent += " " + texto;
   botaoSelecionado.classList.add("ativo");
 
-  // A COMPLETAR: atualizar a imagem e seu texto alternativo conforme o modo.
-  // Arquivos disponíveis: img/desenvolvimento.svg e img/producao.svg.
+  
+  // Seleciona o elemento da imagem (ajuste o seletor se ela tiver um id ou classe específica)
+  const imagem = document.querySelector("img");
+
+  if (modo === "desenvolvimento") {
+    imagem.setAttribute("src", "img/desenvolvimento.svg");
+    imagem.setAttribute("alt", "Ilustração do modo de desenvolvimento");
+  } else {
+    imagem.setAttribute("src", "img/producao.svg");
+    imagem.setAttribute("alt", "Ilustração do modo de produção");
+  }
 }
 
 botaoDesenvolvimento.addEventListener("click", function () {
